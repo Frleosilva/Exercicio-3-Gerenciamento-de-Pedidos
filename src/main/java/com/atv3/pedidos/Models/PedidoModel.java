@@ -2,6 +2,9 @@ package com.atv3.pedidos.Models;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "tb_pedido")
 public class PedidoModel {
@@ -9,9 +12,9 @@ public class PedidoModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String titulo;
-    private String autor;
-    private Integer anoPublicacao;
+    private LocalDateTime data;
+    private BigDecimal valorTotal;
+    private String status;
 
     public PedidoModel() {
     }
@@ -24,27 +27,27 @@ public class PedidoModel {
         this.id = id;
     }
 
-    public String getTitulo() {
-        return titulo;
+    public LocalDateTime getData() {
+        return data;
     }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
+    public void setData(LocalDateTime data) {
+        this.data = data;
     }
 
-    public String getAutor() {
-        return autor;
+    public BigDecimal getValorTotal() {
+        return valorTotal;
     }
 
-    public void setAutor(String autor) {
-        this.autor = autor;
+    public void setValorTotal(BigDecimal valorTotal) {
+        this.valorTotal = valorTotal;
     }
 
-    public Integer getAnoPublicacao() {
-        return anoPublicacao;
+    public String getStatus() {
+        return status;
     }
 
-    public void setAnoPublicacao(Integer anoPublicacao) {
-        this.anoPublicacao = anoPublicacao;
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
